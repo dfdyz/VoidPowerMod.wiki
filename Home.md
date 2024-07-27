@@ -20,7 +20,6 @@
 
 
 
-
 #### getId(): long
 
 返回：船的数字ID
@@ -147,7 +146,7 @@
 
 ### CC系统事件（os.pullEvent）
 
-#### phys_tick: table -> physShipData
+#### phys_tick: table -> physShipSnapshot
 
 触发时机：每物理帧触发一次
 
@@ -181,7 +180,7 @@
 
 
 
-#### physShipData: object: table
+#### physShipSnapshot: object: table
 
 成员：
 
@@ -193,21 +192,9 @@
 
 ​		返回：姿态信息。
 
-​	getYaw(): double
-
-​	getPitch(): double
-
-​	getRoll(): double
-
-​		返回：偏航，俯仰，滚转
-
 ​	getBuoyantFactor(): double
 
 ​		返回：浮力系数
-
-​	transformOmega(double x, double y, double z): table -> vector3
-
-​		返回：使用惯性张量变换扭矩（tensor x torque）。
 
 
 
