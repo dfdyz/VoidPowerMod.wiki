@@ -296,6 +296,8 @@ mode = 2 为混合模式，会将屏幕缓冲区内的颜色和buffer内的颜�
 
 mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
+文本支持Unicode中文（仅支持GBK支持的字符集）。
+
 #### Fill(int x, int y, int w, int h , int color [, int mode = 0]): void
 
 填充屏幕缓冲区指定区域。
@@ -342,3 +344,54 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
 在gui滚动滚轮。
 
+### 参考代码
+
+```lua
+s = peripheral.wrap("right")
+
+local function BakeBitMap(buf, color)
+    local b = {}
+    i = 0
+    for _, v in ipairs(buf) do
+        if v > 0 then
+            b[i] = color
+        else
+            b[i] = 0x00000000
+        end
+        i = i + 1
+    end
+    return b
+end
+
+buffer = {}
+for i = 0, (512*256-1) do
+    buffer[i] = 0x00A0FF6F
+end
+
+img = {
+    0,1,1,0,
+    1,0,0,1,
+    1,1,1,1,
+    1,0,0,1,
+    1,0,0,1,
+    0,0,0,0,
+}
+
+img = BakeBitMap(img, 0xFF00FFF0)
+img2 = BakeBitMap(img, 0xFF00FFFF)
+
+s.Resize(512,256)
+s.SetRotation(-15, 15, 0)
+s.SetTranslation(0,1,0)
+s.SetScale(0.125, 0.125)
+
+s.Fill(256, 128, 256, 128,0xFFA00080,0);
+s.Blit(2,10,4,6,img,0)
+s.Blit(8,10,4,6,img,1)
+s.Blit(14,10,4,6,img,2)
+str = "\\u865A\\u7A7A\\u52A8\\u529B\n --Hologram."
+s.Text(-3, 50, str, 0xFFFFFF8F, 0)
+s.Text(5, 80, str, 0xFFFFFF8F, 2)
+
+s.Flush()
+```
