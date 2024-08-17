@@ -13,7 +13,6 @@
 当控制器所在的船上驱动质量总和小于船体质量时（引擎太少、转速不够或应力过载），控制器将无法驱动飞船（会瞬间阳痿，请保证引擎有持续且稳定的应力供应）。
 
 
-
 ### CC外设API
 
 方法(参数): 返回值类型
@@ -35,6 +34,12 @@
 #### getMass(): double
 
 返回：船的质量
+
+
+
+#### setIdle(boolean): void
+
+开关待机模式。待机模式开启时，将产生巨大的运动阻尼并施加一个与重力相反的力（可能会和别的mod的力有冲突导致往上飘）。
 
 
 
@@ -108,6 +113,10 @@
 
 
 
+#### isIdle(boolean on_off): void
+
+开关待机模式（产生巨大运动阻尼，并施加一个相反重力，反重力可能与其它mod冲突）。
+
 #### applyInvariantForce(double x, double y, double z): void
 
 作用：施加一个恒力（时长为1物理帧）
@@ -141,7 +150,6 @@
 #### applyRotDependentForceToPos(double px, double py, double pz, double fx, double fy, double fz): void
 
 作用：以船自身为参照系，对船指定坐标处施加一个恒力（时长为1物理帧）
-
 
 
 ### CC系统事件（os.pullEvent）
@@ -251,3 +259,58 @@ EngineStressPerRPM 和 EngineMassPerStress 可在配置文件中更改，默认�
 和原版的monitor一样。但是多了setTransparentMode(boolean)和setTransparentColor(colour)
 
 colour是cc的api里面那个
+
+
+## Hologram（全息显示器）
+
+颜色格式：int_32    0xRRGGBBAA
+
+#### Resize(int w, int h): void
+
+设置屏幕的分辨率。
+
+#### SetClearColor(int color): void
+
+设置清屏颜色。
+
+#### Flush(): void
+
+刷新屏幕（将屏幕缓冲区绘制到屏幕上）。
+
+#### Blit(int x, int y, int w, int h, map<int, int> buffer [, int mode = 0]): void
+
+将缓冲区（Lua）绘制到屏幕缓冲区。
+
+其中 mode = 0 为覆盖模式，会将屏幕缓冲区内的颜色强行覆盖；
+
+mode = 1 为裁剪模式，当buffer内的颜色Alpha>0时，会将屏幕缓冲区内的颜色强行覆盖；
+
+mode = 2 为混合模式，会将屏幕缓冲区内的颜色和buffer内的颜色混合。
+
+#### Text(int x, int y, String text , int color, int mode): void
+
+绘制文字到屏幕缓冲区。
+
+mode同上，但 覆盖模式和裁剪模式 的效果相同。
+
+#### Fill(int x, int y, int w, int h , int color [, int mode = 0]): void
+
+填充屏幕缓冲区指定区域。
+
+mode同上，但 覆盖模式和裁剪模式 的效果相同。
+
+#### Clear(): void
+
+使用设定的颜色重置屏幕缓冲区。
+
+#### SetTranslation(double x, double y, double z): void
+
+设置画面的位置偏移。
+
+#### SetRotation(double yaw, double pitch, double roll): void
+
+设置画面的旋转。
+
+#### SetScale(double x, double y): void
+
+设置画面的缩放。
