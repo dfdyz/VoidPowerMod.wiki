@@ -1,4 +1,4 @@
-# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.0.4
+# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.1.0
 
 ## EngineController（引擎中控器）
 
@@ -254,14 +254,17 @@ EngineStressPerRPM 和 EngineMassPerStress 可在配置文件中更改，默认�
 
 
 
-### GlassScreen（玻璃屏幕，不要在意物品id为什么是hologram，本来想做投影的，但是cc的屏幕代码里面一堆闭包和非原版管线，太麻烦了）
+## GlassScreen（玻璃屏幕）
 
 和原版的monitor一样。但是多了setTransparentMode(boolean)和setTransparentColor(colour)
 
 colour是cc的api里面那个
 
 
+
 ## Hologram（全息显示器）
+
+### CC外设API（类型：hologram）
 
 颜色格式：int_32    0xRRGGBBAA
 
@@ -314,3 +317,28 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 #### SetScale(double x, double y): void
 
 设置画面的缩放。
+
+### CC系统事件
+
+#### vp_key_pressed: keycode -> int
+
+在gui中按下按键。
+
+#### vp_key_released: keycode -> int
+
+在gui中松开按键。
+
+
+
+#### vp_mouse_clicked: button -> int,  x -> int,  y -> int
+
+在gui按下鼠标。
+
+#### vp_mouse_released: button -> int,  x -> int,  y -> int
+
+在gui松开鼠标。
+
+#### vp_mouse_scrolled: delta -> double,  x -> int,  y -> int
+
+在gui滚动滚轮。
+
