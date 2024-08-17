@@ -1,4 +1,4 @@
-# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.1.0
+# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.1.1
 
 ## EngineController（引擎中控器）
 
@@ -320,27 +320,41 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
 设置画面的缩放。
 
+
+
+#### GetName(): String
+
+获取当前屏幕的名字。
+
+#### Rename(String new): void
+
+重命名屏幕。
+
+
+
+
+
 ### CC系统事件
 
-#### vp_key_pressed: keycode -> int
+#### vp_key_pressed: screen_name -> String,  keycode -> int
 
 在gui中按下按键。
 
-#### vp_key_released: keycode -> int
+#### vp_key_released: screen_name -> String,  keycode -> int
 
 在gui中松开按键。
 
 
 
-#### vp_mouse_clicked: button -> int,  x -> int,  y -> int
+#### vp_mouse_clicked: screen_name -> String,  button -> int,  x -> int,  y -> int
 
 在gui按下鼠标。
 
-#### vp_mouse_released: button -> int,  x -> int,  y -> int
+#### vp_mouse_released: screen_name -> String,  button -> int,  x -> int,  y -> int
 
 在gui松开鼠标。
 
-#### vp_mouse_scrolled: delta -> double,  x -> int,  y -> int
+#### vp_mouse_scrolled: screen_name -> String,  delta -> double,  x -> int,  y -> int
 
 在gui滚动滚轮。
 
