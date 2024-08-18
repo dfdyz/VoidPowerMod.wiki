@@ -113,7 +113,7 @@
 
 
 
-#### isIdle(boolean on_off): void
+#### SetIdle(boolean on_off): void
 
 开关待机模式（产生巨大运动阻尼，并施加一个相反重力，反重力可能与其它mod冲突）。
 
