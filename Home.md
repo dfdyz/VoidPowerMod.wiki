@@ -1,4 +1,4 @@
-# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.1.1
+# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.1.5
 
 ## EngineController（引擎中控器）
 
@@ -111,11 +111,6 @@
 
 返回：当前该船上的引擎可驱动的总质量
 
-
-
-#### SetIdle(boolean on_off): void
-
-开关待机模式（产生巨大运动阻尼，并施加一个相反重力，反重力可能与其它mod冲突）。
 
 #### applyInvariantForce(double x, double y, double z): void
 
@@ -331,7 +326,46 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 重命名屏幕。
 
 
+#### CreateFrameBuffer(int width, int height): int
 
+创建一个帧缓冲。
+返回：帧缓冲编号
+
+
+#### GetMaxFrameBufferCount(): int
+
+获取当前屏幕最大帧缓冲数量。
+
+
+#### GetFrameBufferCount(): int
+
+获取已分配的帧缓冲数量。
+
+
+#### FreeAllFrameBuffer(): int
+
+释放所有帧缓冲。
+
+
+#### FreeFrameBuffer(int id): int
+
+释放指定帧缓冲。
+
+
+#### SetCurrentFrameBuffer(int id): int
+
+设置想要操作的帧缓冲。（当id小于0时为屏幕的颜色缓冲区）
+
+
+#### DumpFrameBuffer(): table
+
+导出当前帧缓冲像素数组。
+返回：帧缓冲数据。格式：{w = ?, h = ?, pixels = { 0x00000000, 0x00000000......}}
+
+
+#### BlitFrameBuffer(int x, int y, int id[, int mode): void
+
+将指定帧缓冲输出到当前操作的帧缓冲的指定位置上。
 
 
 ### CC系统事件
