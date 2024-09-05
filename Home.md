@@ -273,21 +273,21 @@ colour是cc的api里面那个
 
 #### Flush(): void
 
-刷新屏幕（将屏幕缓冲区绘制到屏幕上）。
+刷新屏幕（将屏幕重新渲染）。
 
 #### Blit(int x, int y, int w, int h, map<int, int> buffer [, int mode = 0]): void
 
-将缓冲区（Lua）绘制到屏幕缓冲区。
+将传入的缓冲区（Lua table）绘制到当前缓冲区。
 
-其中 mode = 0 为覆盖模式，会将屏幕缓冲区内的颜色强行覆盖；
+其中 mode = 0 为覆盖模式，会将当前缓冲区内的颜色强行覆盖；
 
-mode = 1 为裁剪模式，当buffer内的颜色Alpha>0时，会将屏幕缓冲区内的颜色强行覆盖；
+mode = 1 为裁剪模式，当buffer内的颜色Alpha>0时，会将当前缓冲区内的颜色强行覆盖；
 
-mode = 2 为混合模式，会将屏幕缓冲区内的颜色和buffer内的颜色混合。
+mode = 2 为混合模式，会将当前缓冲区内的颜色和buffer内的颜色混合。
 
 #### Text(int x, int y, String text , int color, int mode): void
 
-绘制文字到屏幕缓冲区。
+绘制文字到当前缓冲区。
 
 mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
@@ -295,9 +295,15 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
 #### Fill(int x, int y, int w, int h , int color [, int mode = 0]): void
 
-填充屏幕缓冲区指定区域。
+填充当前缓冲区指定区域。
 
 mode同上，但 覆盖模式和裁剪模式 的效果相同。
+
+
+#### DrawTriangle(int x0, int y0, int x1, int y1,int x2, int y2, int color0, int color1, int color2[, int mode]): void
+
+绘制三角形到当前缓冲区。
+
 
 #### Clear(): void
 
