@@ -398,8 +398,7 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
 在gui滚动滚轮。
 
-### 参考代码
-
+### 参考代码1
 ```lua
 s = peripheral.wrap("right")
 
@@ -448,4 +447,30 @@ s.Text(-3, 50, str, 0xFFFFFF8F, 0)
 s.Text(5, 80, str, 0xFFFFFF8F, 2)
 
 s.Flush()
+```
+
+### 参考代码2
+```lua
+s = peripheral.wrap("right")
+
+s.SetRotation(-30, 5, 0)
+s.SetTranslation(0.3,1.0, 0)
+s.SetScale(0.15, 0.15)
+
+s.FreeAllFrameBuffer()
+
+fb = s.CreateFrameBuffer(128,128)
+s.SetCurrentFrameBuffer(fb)
+print(fb)
+s.Clear()
+s.DrawTriangle(4,8,100,4,50,80,0xFF000080,0x0000FF80,0x00FF0080,0)
+
+s.SetCurrentFrameBuffer(-1)
+s.Resize(256,160)
+s.Clear()
+s.BlitFrameBuffer(16,3,fb)
+
+s.Flush()
+s.SetCurrentFrameBuffer(fb)
+return s.DumpFrameBuffer()
 ```
