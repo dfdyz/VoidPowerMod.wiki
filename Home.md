@@ -304,6 +304,10 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
 mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
+#### DrawLine(int x0, int y0, int x1, int y1, int color, int mode): void
+
+绘制直线。
+
 
 #### DrawTriangle(int x0, int y0, int x1, int y1,int x2, int y2, int color0, int color1, int color2[, int mode]): void
 
