@@ -1,4 +1,4 @@
-# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.1.5
+# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.2.0.beta
 
 ## EngineController（引擎中控器）
 
@@ -229,9 +229,12 @@
 
 ​	yaw,pitch,row: double         偏航，俯仰，滚转
 
-​	up: vector3                             船坐标系的y轴在世界坐标系中的指向
 
+#### ControllerFacesVectors
 
+成员字段：
+
+​	up, right, front: vector3                     控制器在世界空间的三轴指向（以模型贴图上的箭头方向为front）
 
 ### Tips
 
@@ -275,9 +278,9 @@ colour是cc的api里面那个
 
 刷新屏幕（将屏幕重新渲染）。
 
-#### Blit(int x, int y, int w, int h, map<int, int> buffer [, int mode = 0]): void
+#### Blit(int x, int y, int w, int h, map<int, int> pixels [, int mode = 0]): void
 
-将传入的缓冲区（Lua table）绘制到当前缓冲区。
+将传入的像素点阵（Lua table）绘制到当前缓冲区。
 
 其中 mode = 0 为覆盖模式，会将当前缓冲区内的颜色强行覆盖；
 
@@ -304,6 +307,13 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
 绘制三角形到当前缓冲区。
 
+#### DrawTriangleWithTexture(table v1, table v2, table v3, int framebufferId, int mode): void
+
+绘制带纹理的三角形，纹理从framebuffer中采样。
+顶点数组vertexs的格式为:
+```lua
+{x, y, u, v}
+```
 
 #### Clear(): void
 
@@ -321,6 +331,10 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 
 设置画面的缩放。
 
+
+#### GetBlockPos(): int x, int y, int z
+
+获取屏幕方块坐标。
 
 
 #### GetName(): String
@@ -372,6 +386,9 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 #### BlitFrameBuffer(int x, int y, int id[, int mode): void
 
 将指定帧缓冲输出到当前操作的帧缓冲的指定位置上。
+
+
+
 
 
 ### CC系统事件
