@@ -1,4 +1,4 @@
-# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.2.0.beta
+# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.2.1
 
 ## EngineController（引擎中控器）
 
