@@ -263,8 +263,10 @@ colour是cc的api里面那个
 ## Hologram（全息显示器）
 
 ### CC外设API（类型：hologram）
+### **！！！！所有涉及像素点存储的数组，索引都是从 [0] 开始！！！！**
 
 颜色格式：int_32    0xRRGGBBAA
+
 
 #### Resize(int w, int h): void
 
@@ -380,7 +382,7 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 #### DumpFrameBuffer(): table
 
 导出当前帧缓冲像素数组。
-返回：帧缓冲数据。格式：{w = ?, h = ?, pixels = { 0x00000000, 0x00000000......}}
+返回：帧缓冲数据。格式：{w = ?, h = ?, pixels = { 0x00000000, 0x00000000......}}  pixels的索引从0开始。
 
 
 #### BlitFrameBuffer(int x, int y, int id[, int mode): void
@@ -388,7 +390,14 @@ mode同上，但 覆盖模式和裁剪模式 的效果相同。
 将指定帧缓冲输出到当前操作的帧缓冲的指定位置上。
 
 
+#### SetPixel(int x, int y, int color): void
 
+在当前缓冲区的指定位置设置像素颜色。
+
+
+#### GetPixel(int x, int y): int color
+
+获取当前缓冲区指定位置颜色。
 
 
 ### CC系统事件
