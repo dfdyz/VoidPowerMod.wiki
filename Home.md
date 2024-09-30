@@ -491,3 +491,6 @@ s.Flush()
 s.SetCurrentFrameBuffer(fb)
 return s.DumpFrameBuffer()
 ```
+
+### 参考代码3
+https://github.com/dfdyz/VoidPowerMod/blob/main/%E5%85%A8%E6%81%AF%E5%B1%8Fhud%E7%A4%BA%E4%BE%8B.zip
