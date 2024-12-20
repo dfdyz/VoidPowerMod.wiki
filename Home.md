@@ -1,4 +1,10 @@
-# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.2.1
+# 新版API直接看 [源码](https://github.com/dfdyz/VoidPowerMod/tree/main/src/main/java/com/dfdyz/void_power/compat/cct) 吧
+### 特殊说明
+LuaPhysShip就是物理帧事件数据对象，getControllerRotationMat() 以及 欧拉角 会自动转换到控制器坐标系（箭头方向为front向量）
+全息显示器基本无变动
+
+
+# 虚空动力 ComputerCraft 外设API手册 & 食用指南 V1.2.1（旧版）
 
 ## EngineController（引擎中控器）
 
